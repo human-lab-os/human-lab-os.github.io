@@ -12,9 +12,9 @@ window.SITE_CONFIG = {
     ruUrl: 'https://app.lava.top/products/3e835996-f138-42aa-ab23-42649696e120',
     ruReady: true,
 
-    // 2. Украина и весь мир: зарубежные карты, Apple Pay и Google Pay (подставь ссылку Gumroad / Payhip / WayForPay)
-    intlUrl: '',
-    intlReady: false
+    // 2. Украина и весь мир: зарубежные карты, Apple Pay и Google Pay (Payhip)
+    intlUrl: 'https://payhip.com/b/lXGIr',
+    intlReady: true
   },
 
   // Совместимость со старым полем (дублирует ruUrl)
