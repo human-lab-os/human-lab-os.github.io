@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Human Lab — Система для продуктивности мозга и восстановления организма</title>
+  <meta name="description" content="79 доказательных статей в 11 разделах, интерактивные калькуляторы и Личный пульт Human OS. Один платёж — доступ навсегда.">
+  <meta name="theme-color" content="#05050a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Human Lab — Система для продуктивности мозга и восстановления организма">
+  <meta property="og:description" content="79 доказательных статей в 11 разделах, интерактивные калькуляторы и Личный пульт Human OS.">
+  <meta property="og:image" content="https://saro322.github.io/human-lab/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2305050a'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%2338bdf8' stroke-opacity='0.45' stroke-width='2'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='26' fill='%23dbeafe'%3EHL%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="./fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./fonts/fonts.css?v=5">
+  <link rel="stylesheet" href="./styles.css?v=5">
+</head>
+<body>
+  <!-- TOP NAVIGATION -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand-lockup" aria-label="Human Lab">
+        <span class="brand-name">Human Lab</span>
+      </a>
+      <a href="#unlock-access" class="topbar-cta">
+        <span class="topbar-cta-dot"></span>
+        <span>Открыть доступ · <del class="price-old-inline">$<span data-old-price>79</span></del> $<span data-price>49</span></span>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO SECTION (FULL-BLEED CINEMATIC HORIZON) -->
+    <section class="hero">
+      <div class="hero-backdrop" aria-hidden="true">
+        <canvas id="horizon-canvas" class="horizon-canvas"></canvas>
+        <div class="horizon-glow"></div>
+        <div class="horizon-flare"></div>
+        <!-- Crisp silhouette ridge + lone observer at horizon center -->
+        <svg class="horizon-ridge" viewBox="0 0 1440 280" preserveAspectRatio="xMidYMax slice" fill="none">
+          <defs>
+            <linearGradient id="ridgeGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0b1020"/>
+              <stop offset="45%" stop-color="#060812"/>
+              <stop offset="100%" stop-color="#05050a"/>
+            </linearGradient>
+          </defs>
+          <path d="M0 280 L0 198 Q180 176 360 184 Q540 165 655 154 L700 132 L720 124 L742 133 L790 156 Q960 168 1140 182 Q1300 174 1440 196 L1440 280 Z" fill="url(#ridgeGrad)"/>
+          <!-- Subtle rim light along the crest -->
+          <path d="M655 154 L700 132 L720 124 L742 133 L790 156" stroke="rgba(147,197,253,0.42)" stroke-width="1.4" stroke-linecap="round"/>
+          <!-- Lone human silhouette standing on the ridge -->
+          <g transform="translate(720, 124)" fill="#060812" stroke="rgba(186,230,253,0.5)" stroke-width="0.7">
+            <circle cx="0" cy="-29" r="3.6"/>
+            <path d="M-5.5 -24 C-6 -19 -5 -13 -4.5 -9 L-3.5 0 L-1.2 0 L-0.4 -10 L0.4 -10 L1.2 0 L3.5 0 L4.5 -9 C5 -13 6 -19 5.5 -24 C3.5 -25.2 -3.5 -25.2 -5.5 -24 Z"/>
+          </g>
+        </svg>
+        <div class="hero-vignette"></div>
+      </div>
+
+      <div class="hero-content">
+        <h1 class="hero-title">HUMAN LAB</h1>
+
+        <p class="hero-subtitle">
+          Система для <span class="text-ice">максимальной продуктивности мозга</span> и восстановления организма.
+        </p>
+
+        <!-- Dual Glass Pill CTA Row -->
+        <div class="hero-actions">
+          <a href="#unlock-access" class="btn-primary-pill">
+            <span class="btn-primary-label">Открыть доступ · <del class="price-old-inline">$<span data-old-price>79</span></del> $<span data-price>49</span></span>
+            <span class="btn-ribbon">⚡ ДОСТУП НАВСЕГДА</span>
+          </a>
+          <a href="#inside-preview" class="btn-glass-pill">
+            <span class="arrow-down" aria-hidden="true">↓</span>
+            <span>Посмотреть внутри</span>
+          </a>
+        </div>
+
+        <!-- Horizon Glass Dock (4 clean pills, title-only) -->
+        <div class="horizon-dock">
+          <a href="#curriculum" class="dock-pill">
+            <span class="dock-icon dock-icon-cyan">11</span>
+            <span class="dock-text">
+              <strong>11 систем в базе</strong>
+            </span>
+            <span class="dock-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a href="#curriculum" class="dock-pill">
+            <span class="dock-icon dock-icon-indigo">79</span>
+            <span class="dock-text">
+              <strong>79 статей</strong>
+            </span>
+            <span class="dock-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a href="#inside-preview" class="dock-pill">
+            <span class="dock-icon dock-icon-amber">20+</span>
+            <span class="dock-text">
+              <strong>20+ схем и виджетов</strong>
+            </span>
+            <span class="dock-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a href="#what-you-unlock" class="dock-pill">
+            <span class="dock-icon dock-icon-emerald">OS</span>
+            <span class="dock-text">
+              <strong>Личный пульт Human OS</strong>
+            </span>
+            <span class="dock-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 3D FAN OF REAL PRODUCT SCREENS -->
+    <section id="inside-preview" class="fan-section">
+      <div class="fan-arc" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-head-center">
+          <h2 class="display-xl">
+            Система <em class="text-amber-italic">ВМЕСТО</em> хаоса
+          </h2>
+          <p class="section-lead">
+            Всё собрано в одном месте: готовые протоколы, наглядные схемы и калькуляторы, которые всегда под рукой с телефона.
+          </p>
+        </div>
+
+        <div class="fan-stage" id="fan-stage">
+          <!-- Card 1: Far Left (Circadian Scheme) -->
+          <article class="fan-card fan-pos-1" data-card="0">
+            <div class="mock-chrome">
+              <span class="mock-tag tag-cyan">СХЕМА</span>
+              <span class="mock-dots"><i></i><i></i></span>
+            </div>
+            <h3 class="mock-title">Циркадный ритм и свет</h3>
+            <div class="mock-timeline">
+              <div class="tl-row">
+                <span class="tl-time">07:30</span>
+                <span class="tl-bar tl-bar-amber">20–30 мин солнечного света запускают естественный подъём кортизола</span>
+              </div>
+              <div class="tl-row">
+                <span class="tl-time">14:00</span>
+                <span class="tl-bar tl-bar-cyan">Последняя чашка кофе за 8–10 ч до сна, чтобы не портить глубокий сон</span>
+              </div>
+              <div class="tl-row">
+                <span class="tl-time">21:30</span>
+                <span class="tl-bar tl-bar-indigo">Приглушённый тёплый свет включает выработку мелатонина</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Mid Left (Interactive Sleep Debt Calculator Widget) -->
+          <article class="fan-card fan-pos-2" data-card="1" id="sleep-calc-card">
+            <div class="mock-chrome">
+              <span class="mock-tag tag-indigo">КАЛЬКУЛЯТОР · СОН</span>
+              <span class="mock-live">● ПОПРОБУЙ</span>
+            </div>
+            <h3 class="mock-title">Накопленный дефицит сна</h3>
+            <div class="mock-widget-grid">
+              <div class="mw-field">
+                <span>Твоя норма (ч)</span>
+                <div class="mw-stepper">
+                  <button type="button" class="mw-step-btn" data-sleep-field="norm" data-delta="-0.5" aria-label="Уменьшить норму сна">−</button>
+                  <strong id="sleep-norm-val">8.0</strong>
+                  <button type="button" class="mw-step-btn" data-sleep-field="norm" data-delta="0.5" aria-label="Увеличить норму сна">+</button>
+                </div>
+              </div>
+              <div class="mw-field">
+                <span>Спишь по факту</span>
+                <div class="mw-stepper">
+                  <button type="button" class="mw-step-btn" data-sleep-field="actual" data-delta="-0.5" aria-label="Уменьшить фактический сон">−</button>
+                  <strong id="sleep-actual-val">6.5</strong>
+                  <button type="button" class="mw-step-btn" data-sleep-field="actual" data-delta="0.5" aria-label="Увеличить фактический сон">+</button>
+                </div>
+              </div>
+            </div>
+            <div class="mw-result mw-result-warn" id="sleep-debt-box">
+              <div>
+                <span class="mw-res-label">Долг за неделю</span>
+                <strong class="mw-res-val" id="sleep-debt-val">−10.5 ч</strong>
+              </div>
+              <span class="mw-status-warn" id="sleep-debt-status">Высокий</span>
+            </div>
+            <div class="mock-footnote" id="sleep-debt-note">Покрути цифры — посчитает твой долг сна</div>
+          </article>
+
+          <!-- Card 3: Center Hero Card (Human OS Tracker) -->
+          <article class="fan-card fan-pos-3 is-featured" data-card="2">
+            <div class="mock-chrome">
+              <span class="mock-tag tag-emerald">🎛️ ЛИЧНЫЙ ПУЛЬТ HUMAN OS</span>
+              <span class="mock-live">● LIVE</span>
+            </div>
+            <h3 class="mock-title-lg">Твои показатели · Неделя 2</h3>
+            <div class="os-sprint-box">
+              <div class="os-sprint-row">
+                <span>Выполнение протоколов</span>
+                <strong>86%</strong>
+              </div>
+              <div class="os-progress-track">
+                <div class="os-progress-fill" style="width: 86%"></div>
+              </div>
+            </div>
+            <div class="os-metrics">
+              <div class="os-metric">
+                <span>Энергия</span>
+                <strong>8.4</strong>
+                <em class="up">+1.8</em>
+              </div>
+              <div class="os-metric">
+                <span>Качество сна</span>
+                <strong>8.6</strong>
+                <em class="up">+2.1</em>
+              </div>
+              <div class="os-metric">
+                <span>Фокус</span>
+                <strong>8.2</strong>
+                <em class="up">+1.5</em>
+              </div>
+            </div>
+            <div class="os-checks">
+              <div class="os-check done">✓ Сон 7.5+ часов без пробуждений</div>
+              <div class="os-check done">✓ 90 мин глубокой работы утром</div>
+              <div class="os-check">○ Вечерний сброс стресса за 5 мин</div>
+            </div>
+          </article>
+
+          <!-- Card 4: Mid Right (Article Protocol Card) -->
+          <article class="fan-card fan-pos-4" data-card="3">
+            <div class="mock-chrome">
+              <span class="mock-tag tag-amber">СТАТЬЯ · ПРОТОКОЛ</span>
+              <span class="mock-dots"><i></i><i></i></span>
+            </div>
+            <h3 class="mock-title">Нейронаука привычек</h3>
+            <p class="mock-copy">
+              Почему большинство срывается на 4-й день и как закрепить новое действие за 14 дней через понятный триггер и один шаг.
+            </p>
+            <div class="mock-protocol-bar">
+              <span>Шаг 1 → Триггер</span>
+              <span>Шаг 2 → 14 дней</span>
+            </div>
+            <div class="mock-footnote">Пошаговый алгоритм на 14 дней</div>
+          </article>
+
+          <!-- Card 5: Far Right (Symptom Map) -->
+          <article class="fan-card fan-pos-5" data-card="4">
+            <div class="mock-chrome">
+              <span class="mock-tag tag-cyan">ВХОД В БАЗУ</span>
+              <span class="mock-dots"><i></i><i></i></span>
+            </div>
+            <h3 class="mock-title">Карта симптомов</h3>
+            <div class="mock-routes">
+              <div class="mr-item"><span>→</span> Сбитый сон и усталость с утра</div>
+              <div class="mr-item"><span>→</span> Провалы энергии после обеда</div>
+              <div class="mr-item"><span>→</span> Скроллинг и расфокус</div>
+              <div class="mr-item"><span>→</span> Тревога и срыв привычек</div>
+            </div>
+            <div class="mock-footnote">Находишь свою точку за 30 секунд</div>
+          </article>
+        </div>
+
+        <!-- Mobile Swipe Indicator (visible <= 900px) -->
+        <div class="fan-nav" id="fan-nav" aria-label="Навигация по карточкам">
+          <div class="fan-dots" id="fan-dots" role="tablist">
+            <button type="button" class="fan-dot" data-slide="0" aria-label="Карточка 1"></button>
+            <button type="button" class="fan-dot" data-slide="1" aria-label="Карточка 2"></button>
+            <button type="button" class="fan-dot is-active" data-slide="2" aria-label="Карточка 3"></button>
+            <button type="button" class="fan-dot" data-slide="3" aria-label="Карточка 4"></button>
+            <button type="button" class="fan-dot" data-slide="4" aria-label="Карточка 5"></button>
+          </div>
+          <span class="fan-swipe-hint" aria-hidden="true">← свайпай карточки →</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: WHAT YOU UNLOCK (01 / 02 / 03) -->
+    <section id="what-you-unlock" class="unlock-section">
+      <div class="container">
+        <div class="section-head-center">
+          <h2 class="display-lg">Что ты открываешь внутри</h2>
+        </div>
+
+        <div class="phase-stack">
+          <!-- PHASE 01: Symptom Map + Before/After -->
+          <article class="phase-card">
+            <div class="phase-header">
+              <span class="phase-num" aria-hidden="true">01</span>
+              <div>
+                <h3 class="phase-title">Карта симптомов: понятный маршрут за 30 секунд</h3>
+                <p class="phase-desc">Выбираешь свою главную проблему сейчас — база сразу ведёт к нужному разделу и одному шагу на 14 дней.</p>
+              </div>
+            </div>
+
+            <div class="before-after-grid">
+              <div class="ba-box ba-before">
+                <span class="ba-badge ba-badge-red">ДО · ХАОС ИЗ ЛЕНТЫ</span>
+                <ul class="ba-list">
+                  <li>40 сохранённых рилсов, которые противоречат друг другу</li>
+                  <li>Покупка добавок наугад без проверки анализов и рисков</li>
+                  <li>Попытка поменять всё с понедельника → срыв на 4-й день</li>
+                </ul>
+              </div>
+              <div class="ba-box ba-after">
+                <span class="ba-badge ba-badge-cyan">ПОСЛЕ · HUMAN LAB</span>
+                <ul class="ba-list">
+                  <li>1 симптом → 1 профильный раздел → 1 шаг на 14 дней</li>
+                  <li>Дозировки и риски проверены по клиническим исследованиям</li>
+                  <li>Видимый прогресс по сну, энергии и фокусу в пульте Human OS</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="route-demo">
+              <div class="route-tabs" role="tablist" aria-label="Выбери свой запрос">
+                <button class="route-tab is-active" data-route="thinking" role="tab" aria-selected="true">Мышление и фокус</button>
+                <button class="route-tab" data-route="habits" role="tab" aria-selected="false">Привычки и стресс</button>
+                <button class="route-tab" data-route="body" role="tab" aria-selected="false">Сон, энергия и анализы</button>
+              </div>
+              <div class="route-panel" id="route-panel"></div>
+            </div>
+          </article>
+
+          <!-- PHASE 02: Evidence-based articles (concise, no jargon wall) -->
+          <article class="phase-card">
+            <div class="phase-header">
+              <span class="phase-num" aria-hidden="true">02</span>
+              <div>
+                <h3 class="phase-title">79 статей с опорой на исследования — без перегруза терминами</h3>
+                <p class="phase-desc">Никакой воды и заумных лекций: открыл с телефона, прочитал за 5 минут и сразу понял, что делать.</p>
+              </div>
+            </div>
+
+            <div class="os-features-grid">
+              <div class="os-feat">
+                <h4>5 минут чтения с телефона</h4>
+                <p>Короткие абзацы, понятные схемы и готовые пошаговые протоколы вместо длинных учебников.</p>
+              </div>
+              <div class="os-feat">
+                <h4>Только проверенные данные</h4>
+                <p>Рекомендации, ориентиры и дозировки опираются на клинические исследования, а не на советы из соцсетей.</p>
+              </div>
+              <div class="os-feat">
+                <h4>Честно про безопасность</h4>
+                <p>В каждой статье сразу видно, кому практика не подходит и какие есть ограничения.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- PHASE 03: Personal Human OS Tracker -->
+          <article class="phase-card">
+            <div class="phase-header">
+              <span class="phase-num" aria-hidden="true">03</span>
+              <div>
+                <h3 class="phase-title">Личный пульт Human OS — трекер прогресса в комплекте</h3>
+                <p class="phase-desc">Знания ничего не меняют, пока лежат в заметках. Пульт переводит статьи в практику: фиксируешь 1 шаг на 14 дней и видишь свой реальный прогресс.</p>
+              </div>
+            </div>
+
+            <div class="os-features-grid">
+              <div class="os-feat">
+                <h4>1 привычка за 14 дней</h4>
+                <p>Без распыления: закрепляешь одно изменение до автоматизма и только потом берёшь следующее.</p>
+              </div>
+              <div class="os-feat">
+                <h4>Запускается в 1 клик</h4>
+                <p>Открывается с телефона и компьютера по прямой ссылке — без сложных настроек и платных подписок.</p>
+              </div>
+              <div class="os-feat">
+                <h4>30 секунд вечером с телефона</h4>
+                <p>Отмечаешь сон, энергию и фокус перед сном и наглядно видишь, что сработало именно для тебя.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: FULL CURRICULUM (11 SECTIONS, 79 ARTICLES) -->
+    <section id="curriculum" class="curriculum-section">
+      <div class="container">
+        <div class="section-head-center">
+          <h2 class="display-lg">11 разделов · 79 статей</h2>
+          <p class="section-lead">Открой любой раздел, чтобы увидеть список тем внутри базы.</p>
+        </div>
+
+        <div class="cluster-filters" role="group" aria-label="Фильтр разделов">
+          <button class="filter-pill is-active" data-cluster="all">Все 11 разделов</button>
+          <button class="filter-pill" data-cluster="body">Тело, сон и анализы</button>
+          <button class="filter-pill" data-cluster="thinking">Мозг и мышление</button>
+          <button class="filter-pill" data-cluster="habits">Привычки и стресс</button>
+        </div>
+
+        <div class="curriculum-grid" id="curriculum-grid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: SINGLE HONEST ACCESS OFFER ($49) -->
+    <section id="unlock-access" class="pricing-section">
+      <div class="container">
+        <div class="vault-card">
+          <div class="vault-glow" aria-hidden="true"></div>
+          <div class="vault-top">
+            <span class="vault-badge">ПОЛНЫЙ ДОСТУП · БЕЗ ПОДПИСКИ</span>
+            <h2 class="vault-title">Human Lab + Личный пульт Human OS</h2>
+            <p class="vault-sub">Один платёж — бессрочный доступ ко всей базе знаний, калькуляторам и обновлениям.</p>
+          </div>
+
+          <div class="vault-body">
+            <div class="vault-price-block">
+              <div class="vault-price-row">
+                <div class="vault-price">$<span data-price>49</span></div>
+                <del class="vault-price-old" aria-label="Старая цена 79 долларов">$<span data-old-price>79</span></del>
+              </div>
+              <div class="vault-price-meta">единоразовый платёж · навсегда</div>
+              <a href="#" id="main-checkout-btn" class="btn-primary-pill btn-checkout-full">
+                <span class="btn-primary-label">Получить доступ сейчас →</span>
+              </a>
+              <p class="checkout-note" id="checkout-status-note"></p>
+              <div class="payment-meta">
+                <span id="payment-methods-text"></span>
+                <span id="delivery-note-text"></span>
+              </div>
+            </div>
+
+            <ul class="vault-checklist">
+              <li><strong>79 доказательных статей</strong> в 11 разделах с опорой на исследования</li>
+              <li><strong>Карта симптомов</strong> — старт с твоей главной проблемы за 30 секунд</li>
+              <li><strong>20+ интерактивных калькуляторов</strong> и наглядных схем</li>
+              <li><strong>Личный пульт Human OS</strong> — личный трекер привычек и показателей</li>
+              <li><strong>Все будущие обновления</strong> — появляются по твоей ссылке автоматически</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Reserved Lead Magnet Slot (hidden unless enabled in config.js) -->
+        <div id="lead-magnet-slot" class="lead-magnet-card" hidden></div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: FAQ -->
+    <section id="faq" class="faq-section">
+      <div class="container container-narrow">
+        <div class="section-head-center">
+          <h2 class="display-md">Частые вопросы</h2>
+        </div>
+        <div class="faq-list" id="faq-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <strong>Human Lab</strong>
+          <span>База знаний и Личный пульт Human OS</span>
+        </div>
+        <a id="support-link" href="https://t.me/" target="_blank" rel="noopener noreferrer" class="footer-support">
+          Поддержка в Telegram ↗
+        </a>
+      </div>
+      <div class="footer-disclaimer">
+        ⚕️ Материалы Human Lab носят информационно-образовательный характер и не заменяют очную консультацию врача. Перед изменением схемы приёма добавок, препаратов или при наличии хронических состояний обязательно обсуди свои шаги со специалистом.
+      </div>
+    </div>
+  </footer>
+
+  <!-- BACK TO TOP BUTTON -->
+  <button type="button" id="scroll-top-btn" class="scroll-top-btn" aria-label="Наверх" title="Наверх">
+    <span aria-hidden="true">↑</span>
+  </button>
+
+  <script src="./config.js?v=5"></script>
+  <script src="./data.js?v=4"></script>
+  <script src="./app.js?v=4"></script>
+</body>
+</html>

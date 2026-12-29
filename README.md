@@ -1,2 +1,1 @@
-# human-lab
-Human Lab
+# Human Lab
