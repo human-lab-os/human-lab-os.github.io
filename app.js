@@ -119,24 +119,96 @@
 
   const checkoutBtn = document.getElementById('main-checkout-btn');
   const checkoutNote = document.getElementById('checkout-status-note');
-  if (checkoutBtn) {
-    if (cfg.isCheckoutReady && cfg.checkoutUrl) {
-      const targetUrl = new URL(cfg.checkoutUrl, window.location.href);
-      const currentParams = new URLSearchParams(window.location.search);
-      currentParams.forEach((val, key) => {
-        if (!targetUrl.searchParams.has(key)) targetUrl.searchParams.set(key, val);
-      });
-      checkoutBtn.href = targetUrl.toString();
-      checkoutBtn.target = '_blank';
-      checkoutBtn.rel = 'noopener noreferrer';
+  const payModal = document.getElementById('payment-modal');
+  const payModalClose = document.getElementById('pay-modal-close');
+  const payOptRu = document.getElementById('pay-opt-ru');
+  const payOptIntl = document.getElementById('pay-opt-intl');
+  const payIntlNote = document.getElementById('pay-intl-note');
+  const payModalSupport = document.getElementById('pay-modal-support');
+
+  function buildUrlWithUtm(rawUrl) {
+    const targetUrl = new URL(rawUrl, window.location.href);
+    const currentParams = new URLSearchParams(window.location.search);
+    currentParams.forEach((val, key) => {
+      if (!targetUrl.searchParams.has(key)) targetUrl.searchParams.set(key, val);
+    });
+    return targetUrl.toString();
+  }
+
+  if (payModalSupport && cfg.supportUrl) {
+    payModalSupport.href = cfg.supportUrl;
+  }
+
+  const checkoutCfg = cfg.checkout || {};
+  const ruUrl = checkoutCfg.ruUrl || cfg.checkoutUrl || '';
+  const ruReady = typeof checkoutCfg.ruReady === 'boolean' ? checkoutCfg.ruReady : Boolean(cfg.isCheckoutReady);
+  const intlUrl = checkoutCfg.intlUrl || '';
+  const intlReady = Boolean(checkoutCfg.intlReady && intlUrl);
+
+  if (payOptRu) {
+    if (ruReady && ruUrl) {
+      payOptRu.href = buildUrlWithUtm(ruUrl);
+      payOptRu.target = '_blank';
+      payOptRu.rel = 'noopener noreferrer';
     } else {
-      checkoutBtn.addEventListener('click', (e) => {
+      payOptRu.addEventListener('click', (e) => {
         e.preventDefault();
         if (checkoutNote) {
-          checkoutNote.textContent = 'Подключи ссылку lava.top в файле config.js (checkoutUrl + isCheckoutReady: true), чтобы активировать оплату.';
+          checkoutNote.textContent = 'Подключи ссылку lava.top в config.js (checkout.ruUrl + ruReady: true).';
         }
       });
     }
+  }
+
+  if (payOptIntl) {
+    if (intlReady) {
+      payOptIntl.href = buildUrlWithUtm(intlUrl);
+      payOptIntl.target = '_blank';
+      payOptIntl.rel = 'noopener noreferrer';
+    } else {
+      payOptIntl.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (payIntlNote) {
+          payIntlNote.hidden = false;
+          payIntlNote.innerHTML = `Международный шлюз подключается. Напиши в <a href="${cfg.supportUrl || 'https://t.me/human_lab_os'}" target="_blank" rel="noopener noreferrer">поддержку в Telegram ↗</a> — поможем оплатить за пару минут.`;
+        }
+      });
+    }
+  }
+
+  function openPayModal() {
+    if (!payModal) return;
+    payModal.hidden = false;
+    requestAnimationFrame(() => payModal.classList.add('is-open'));
+    document.body.classList.add('modal-open');
+    if (payModalClose) payModalClose.focus();
+  }
+
+  function closePayModal() {
+    if (!payModal || payModal.hidden) return;
+    payModal.classList.remove('is-open');
+    document.body.classList.remove('modal-open');
+    setTimeout(() => {
+      if (!payModal.classList.contains('is-open')) payModal.hidden = true;
+    }, 180);
+    if (checkoutBtn) checkoutBtn.focus();
+  }
+
+  if (checkoutBtn) {
+    checkoutBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      openPayModal();
+    });
+  }
+
+  if (payModal) {
+    payModal.querySelectorAll('[data-close-modal]').forEach((el) => {
+      el.addEventListener('click', closePayModal);
+    });
+    if (payModalClose) payModalClose.addEventListener('click', closePayModal);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !payModal.hidden) closePayModal();
+    });
   }
 
   // Optional Lead Magnet slot

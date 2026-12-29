@@ -14,8 +14,8 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2305050a'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%2338bdf8' stroke-opacity='0.45' stroke-width='2'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='26' fill='%23dbeafe'%3EHL%3C/text%3E%3C/svg%3E">
   <link rel="preload" href="./fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./fonts/fonts.css?v=5">
-  <link rel="stylesheet" href="./styles.css?v=5">
+  <link rel="stylesheet" href="./fonts/fonts.css?v=6">
+  <link rel="stylesheet" href="./styles.css?v=6">
 </head>
 <body>
   <!-- TOP NAVIGATION -->
@@ -465,13 +465,61 @@
     </div>
   </footer>
 
+  <!-- PAYMENT METHOD MODAL -->
+  <div class="pay-modal" id="payment-modal" role="dialog" aria-modal="true" aria-labelledby="pay-modal-title" hidden>
+    <div class="pay-modal-backdrop" data-close-modal></div>
+    <div class="pay-modal-card" role="document">
+      <div class="pay-modal-head">
+        <div>
+          <span class="pay-modal-badge">ПОЛНЫЙ ДОСТУП · $<span data-price>49</span></span>
+          <h3 class="pay-modal-title" id="pay-modal-title">Выбери удобный способ оплаты</h3>
+        </div>
+        <button type="button" class="pay-modal-close" id="pay-modal-close" aria-label="Закрыть окно">✕</button>
+      </div>
+
+      <div class="pay-modal-options">
+        <!-- Option 1: Russia (lava.top) -->
+        <div class="pay-option">
+          <a href="#" id="pay-opt-ru" class="pay-option-btn pay-option-ru">
+            <span class="pay-option-main">
+              <strong>Оплата картами РФ и СБП</strong>
+              <span class="pay-option-meta">МИР, Visa, Mastercard российских банков · в рублях</span>
+            </span>
+            <span class="pay-option-arrow" aria-hidden="true">→</span>
+          </a>
+          <div class="pay-vpn-warn" role="note">
+            <span class="pay-vpn-icon" aria-hidden="true">⚠</span>
+            <span><strong>Важно:</strong> при оплате рублями обязательно отключи VPN перед нажатием</span>
+          </div>
+        </div>
+
+        <!-- Option 2: International / Ukraine -->
+        <div class="pay-option">
+          <a href="#" id="pay-opt-intl" class="pay-option-btn pay-option-intl">
+            <span class="pay-option-main">
+              <strong>Оплата картами всего мира, Apple Pay и Google Pay</strong>
+              <span class="pay-option-meta">Для зарубежных карт, Украины и других стран</span>
+            </span>
+            <span class="pay-option-arrow" aria-hidden="true">→</span>
+          </a>
+          <p class="pay-intl-note" id="pay-intl-note" hidden></p>
+        </div>
+      </div>
+
+      <div class="pay-modal-foot">
+        <span>Мгновенный доступ на почту сразу после оплаты</span>
+        <a href="https://t.me/human_lab_os" id="pay-modal-support" target="_blank" rel="noopener noreferrer">Нужна помощь? Поддержка ↗</a>
+      </div>
+    </div>
+  </div>
+
   <!-- BACK TO TOP BUTTON -->
   <button type="button" id="scroll-top-btn" class="scroll-top-btn" aria-label="Наверх" title="Наверх">
     <span aria-hidden="true">↑</span>
   </button>
 
-  <script src="./config.js?v=5"></script>
-  <script src="./data.js?v=4"></script>
-  <script src="./app.js?v=4"></script>
+  <script src="./config.js?v=6"></script>
+  <script src="./data.js?v=6"></script>
+  <script src="./app.js?v=6"></script>
 </body>
 </html>
