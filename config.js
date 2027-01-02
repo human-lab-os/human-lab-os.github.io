@@ -12,9 +12,9 @@ window.SITE_CONFIG = {
     ruUrl: 'https://app.lava.top/products/3e835996-f138-42aa-ab23-42649696e120',
     ruReady: true,
 
-    // 2. Украина и весь мир: зарубежные карты, Apple Pay и Google Pay (Payhip)
-    intlUrl: 'https://payhip.com/b/lXGIr',
-    intlReady: true
+    // 2. Временно отключён (зарубежные карты)
+    intlUrl: '',
+    intlReady: false
   },
 
   // Совместимость со старым полем (дублирует ruUrl)
@@ -24,7 +24,7 @@ window.SITE_CONFIG = {
   // Цена (актуальная и старая зачёркнутая)
   priceUsd: 49,
   oldPriceUsd: 79,
-  paymentMethodsNote: 'Карты РФ, СБП, зарубежные карты, Apple Pay и Google Pay',
+  paymentMethodsNote: 'Карты РФ (МИР, Visa, Mastercard) и СБП',
   deliveryNote: 'Мгновенный доступ ко всей базе сразу после оплаты',
 
   // Контакт поддержки в футере
